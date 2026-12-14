@@ -1,30 +1,21 @@
 // Shared helper used by every example in this repo.
 //
 // This repo is deliberately dependency-free so the examples run on a stock
-// Node.js (>= 18, which ships a global `fetch`). If and when you adopt the
-// official TypeScript client, the package name is `@ticketwave/sdk` and the
-// call becomes roughly:
-//
-//   import { TicketWave } from "@ticketwave/sdk";
-//   const tw = new TicketWave({ apiKey: process.env.TICKETWAVE_API_KEY });
-//   const events = await tw.events.list();
-//
-// We do not install that package here on purpose: these files should stay
-// runnable with zero `npm install`, and they double as a reference for the
-// exact wire shapes the SDK wraps. Every request below is one plain HTTP call
-// against the surface described in the OpenAPI spec:
-//   https://github.com/TicketWaveHQ/openapi-spec
+// Node.js (>= 18, which ships a global `fetch`). There is no official SDK
+// package; these files stay runnable with zero `npm install` and double as a
+// reference for the exact wire shapes. Every request below is one plain HTTP
+// call against the surface described in the OpenAPI spec:
+//   https://github.com/TicketWave-IP/openapi-spec
 
 /**
- * Canonical public base URL for the TicketWave API.
- * The dashboard alias `https://ticketwavehq.com` points at the same
- * deployment; both are documented as `servers` in the OpenAPI spec.
+ * Public base URL for the Stubkin API, the one `servers` entry in the
+ * OpenAPI spec. (access.ticketwavehq.com, the old address, redirects here.)
  */
-export const DEFAULT_BASE_URL = "https://access.ticketwavehq.com";
+export const DEFAULT_BASE_URL = "https://stubkin.com";
 
 /**
  * Read the API key from the environment and fail loudly if it is missing.
- * Keys are issued at https://ticketwavehq.com/dashboard/settings/api-keys and
+ * Keys are issued at https://stubkin.com/dashboard/settings/api-keys and
  * look like `tw_live_xxxxxxxxxxxxxxxx`.
  * @returns {string}
  */
@@ -34,7 +25,7 @@ export function requireApiKey() {
     console.error(
       "Missing TICKETWAVE_API_KEY.\n" +
         "  export TICKETWAVE_API_KEY=tw_live_xxxxxxxxxxxxxxxx\n" +
-        "Issue a key at https://ticketwavehq.com/dashboard/settings/api-keys",
+        "Issue a key at https://stubkin.com/dashboard/settings/api-keys",
     );
     process.exit(1);
   }

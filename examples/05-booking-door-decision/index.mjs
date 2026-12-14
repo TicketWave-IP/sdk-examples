@@ -14,7 +14,7 @@
 //   POST /api/v2/resources          operationId createAccessResource (plugin:write)
 //   POST /api/v2/access/decide      operationId decideAccess          (plugin:read)
 //   POST /api/v2/access/overrides   operationId createOverride        (plugin:write)
-// Spec: https://github.com/TicketWaveHQ/openapi-spec/blob/main/openapi.yaml
+// Spec: https://github.com/TicketWave-IP/openapi-spec/blob/main/openapi.yaml
 //
 // Run:
 //   export TICKETWAVE_API_KEY=tw_live_xxxxxxxxxxxxxxxx

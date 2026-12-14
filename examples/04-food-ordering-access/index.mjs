@@ -1,6 +1,6 @@
 // Example 04 - Food ordering, gated by the access-decision engine
 //
-// TicketWave HQ is white-label commerce for events, food and bookings. Food
+// Stubkin's access engine can govern more than tickets. Food
 // ordering is not a separate API namespace: an ordering endpoint (for example
 // "can this device place a kitchen order right now?") is modelled as a
 // *resource* the v2 access engine governs, and each attempt is an ALLOW /
@@ -13,7 +13,7 @@
 // Endpoints:
 //   POST /api/v2/resources        operationId createAccessResource  (scope plugin:write)
 //   POST /api/v2/access/decide    operationId decideAccess           (scope plugin:read)
-// Spec: https://github.com/TicketWaveHQ/openapi-spec/blob/main/openapi.yaml
+// Spec: https://github.com/TicketWave-IP/openapi-spec/blob/main/openapi.yaml
 //
 // ResourceKind enum: event | ticket | door | api_route
 // ActorKind enum:    user  | anonymous | service | device

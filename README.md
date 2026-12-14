@@ -1,20 +1,21 @@
-# TicketWave SDK examples
+# Stubkin API examples
 
-Runnable quickstart examples for the **TicketWave public API**, covering the
-three things TicketWave HQ powers: **events**, **food ordering**, and
-**bookings**. Every example is a small, self-contained file you can run with a
+Runnable quickstart examples for the **Stubkin public API**: **events**, plus
+**food ordering** and **bookings** modelled with its access-decision engine.
+Every example is a small, self-contained file you can run with a
 stock Node.js and read in under a minute.
 
-TicketWave HQ is white-label commerce for events, food and bookings. This repo
-sits alongside the API contract published at
+Stubkin (called TicketWave until 18 October 2026) is white-label ticketing:
+event pages and checkout on your own domain. Organiser sign-up is not open yet.
+This repo sits alongside the API contract published at
 [github.com/TicketWave-IP/openapi-spec](https://github.com/TicketWave-IP/openapi-spec)
 and shows that contract in motion. For the product itself, see
-[access.ticketwavehq.com](https://access.ticketwavehq.com).
+[stubkin.com](https://stubkin.com).
 
 > These examples are intentionally dependency-free. They call the API with the
 > built-in `fetch` in Node.js 18+, so you can clone and run without an
-> `npm install`. The call shapes mirror the official `@ticketwave/sdk`
-> TypeScript client one-to-one, so moving to the SDK later is a straight swap.
+> `npm install`. There is no official SDK package; see
+> [Generating a typed client](#generating-a-typed-client).
 
 ---
 
@@ -29,7 +30,7 @@ and shows that contract in motion. For the product itself, see
   - [Bookings and door entry](#bookings-and-door-entry)
 - [How these map to the OpenAPI spec](#how-these-map-to-the-openapi-spec)
 - [Authentication and scopes](#authentication-and-scopes)
-- [Using the official SDK instead](#using-the-official-sdk-instead)
+- [Generating a typed client](#generating-a-typed-client)
 - [Rate limits and errors](#rate-limits-and-errors)
 - [Project layout](#project-layout)
 - [Contributing](#contributing)
@@ -58,9 +59,10 @@ you can watch the raw HTTP traffic before writing any code.
 ## Requirements
 
 - **Node.js 18 or newer** (for the global `fetch`). Check with `node -v`.
-- A **TicketWave API key**. Issue one at
-  [access.ticketwavehq.com/dashboard/settings/api-keys](https://access.ticketwavehq.com/dashboard/settings/api-keys).
-  Live keys look like `tw_live_xxxxxxxxxxxxxxxx`.
+- A **Stubkin API key**, issued in the dashboard at
+  [stubkin.com/dashboard/settings/api-keys](https://stubkin.com/dashboard/settings/api-keys).
+  Live keys look like `tw_live_xxxxxxxxxxxxxxxx`. The environment variables keep
+  their `TICKETWAVE_` names, so existing setups still work.
 
 No other tooling. There is nothing to install.
 
@@ -69,7 +71,7 @@ No other tooling. There is nothing to install.
 ## Quickstart
 
 ```bash
-git clone https://github.com/TicketWaveHQ/sdk-examples.git
+git clone https://github.com/TicketWave-IP/sdk-examples.git
 cd sdk-examples
 
 # Provide your key (copy .env.example if you prefer a file)
@@ -115,7 +117,7 @@ EVENT_SLUG=summer-jam-2026 node examples/02-get-event-with-tiers/index.mjs
 
 ### Food ordering
 
-Food ordering is not a separate API namespace. In TicketWave, an ordering
+Food ordering is not a separate API namespace. In Stubkin, an ordering
 action ("can this device place a kitchen order right now?") is modelled as a
 **resource** that the v2 access-decision engine governs. Each attempt becomes an
 `ALLOW` / `DENY` / `REVIEW` decision you can log, replay, dispute, and override.
@@ -197,7 +199,7 @@ Authorization: Bearer tw_live_xxxxxxxxxxxxxxxx
 ```
 
 Issue and rotate keys at
-[access.ticketwavehq.com/dashboard/settings/api-keys](https://access.ticketwavehq.com/dashboard/settings/api-keys).
+[stubkin.com/dashboard/settings/api-keys](https://stubkin.com/dashboard/settings/api-keys).
 Scopes decide what a key can do:
 
 | Scope | Grants |
@@ -211,34 +213,13 @@ resources under its own `clientId`.
 
 ---
 
-## Using the official SDK instead
+## Generating a typed client
 
 These examples stay dependency-free on purpose, so they double as a reference
-for the exact wire shapes. When you are ready for a typed client, TicketWave
-ships a TypeScript SDK generated from the very same OpenAPI spec. The package is
-published as `@ticketwave/sdk`:
-
-```bash
-npm install @ticketwave/sdk
-```
-
-```ts
-import { TicketWave } from "@ticketwave/sdk";
-
-const tw = new TicketWave({ apiKey: process.env.TICKETWAVE_API_KEY });
-
-const events = await tw.events.list({ status: "published", pageSize: 5 });
-const decision = await tw.access.decide({ actorId, resourceId, trustMode: "hybrid" });
-```
-
-Because the SDK and this repo are both generated from
-[the same spec](https://github.com/TicketWave-IP/openapi-spec), the method names
-line up with the `operationId`s referenced above. Confirm the current published
-version and install instructions on the npm registry before pinning it in a
-production project.
-
-If you need a client in another language, generate one directly from the spec
-with the OpenAPI Generator, as documented in the
+for the exact wire shapes. There is no official SDK package: nothing is
+published to npm for this API. If you want a typed client, in TypeScript or any
+other language, generate one from the spec with the OpenAPI Generator, as
+documented in the
 [openapi-spec README](https://github.com/TicketWave-IP/openapi-spec#how-to-consume-it).
 
 ---
@@ -307,8 +288,8 @@ here.
 ## Related repositories
 
 - **[TicketWave-IP/openapi-spec](https://github.com/TicketWave-IP/openapi-spec)** - the canonical OpenAPI 3.1 contract these examples run against.
-- **[TicketWave HQ on GitHub](https://github.com/TicketWaveHQ)** - the company that operates TicketWave.
-- **[access.ticketwavehq.com](https://access.ticketwavehq.com)** - the product: white-label commerce for events, food and bookings.
+- **[TicketWave HQ on GitHub](https://github.com/TicketWaveHQ)** - TicketWave HQ Ltd, the company behind Stubkin.
+- **[stubkin.com](https://stubkin.com)** - the product: white-label ticketing on your own domain.
 
 ---
 

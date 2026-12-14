@@ -6,9 +6,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for helping improve the TicketWave quickstart examples.
+        Thanks for helping improve the Stubkin quickstart examples.
         For questions about the API contract itself, open an issue on the
-        [openapi-spec](https://github.com/TicketWaveHQ/openapi-spec) repo instead.
+        [openapi-spec](https://github.com/TicketWave-IP/openapi-spec) repo instead.
   - type: dropdown
     id: kind
     attributes:

@@ -6,11 +6,8 @@ Export your key first:
 
 ```bash
 export TICKETWAVE_API_KEY=tw_live_xxxxxxxxxxxxxxxx
-export TW=https://access.ticketwavehq.com
+export TW=https://stubkin.com
 ```
-
-The dashboard host `https://ticketwavehq.com` hits the same deployment, so you
-can swap `$TW` for it and get identical bytes.
 
 ## 01 - List events
 
@@ -75,4 +72,4 @@ curl -s -X POST "$TW/api/v2/access/overrides" \
 ```
 
 Every field and enum used here is defined in
-[`openapi.yaml`](https://github.com/TicketWaveHQ/openapi-spec/blob/main/openapi.yaml).
+[`openapi.yaml`](https://github.com/TicketWave-IP/openapi-spec/blob/main/openapi.yaml).
