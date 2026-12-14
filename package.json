@@ -1,8 +1,8 @@
 {
-  "name": "ticketwave-sdk-examples",
+  "name": "stubkin-api-examples",
   "version": "0.1.0",
   "private": true,
-  "description": "Runnable quickstart examples for the TicketWave public API (events, food ordering, bookings). Dependency-free; mirrors @ticketwave/sdk call shapes.",
+  "description": "Runnable quickstart examples for the Stubkin public API (events, food ordering, bookings). Dependency-free.",
   "type": "module",
   "engines": {
     "node": ">=18"
@@ -16,7 +16,7 @@
     "door": "node examples/05-booking-door-decision/index.mjs"
   },
   "keywords": [
-    "ticketwave",
+    "stubkin",
     "openapi",
     "events-api",
     "food-ordering",
@@ -24,6 +24,6 @@
     "access-control",
     "examples"
   ],
-  "homepage": "https://ticketwavehq.com",
+  "homepage": "https://stubkin.com",
   "license": "MIT"
 }

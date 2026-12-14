@@ -3,7 +3,7 @@
 // Endpoint : GET /api/v1/orders
 // Scope    : plugin:read  (add plugin:pii to unmask buyer name + email)
 // Spec     : operationId `listOrders`
-//            https://github.com/TicketWaveHQ/openapi-spec/blob/main/openapi.yaml
+//            https://github.com/TicketWave-IP/openapi-spec/blob/main/openapi.yaml
 //
 // Reads a page of orders. Customer name and email are masked unless the key
 // also carries the `plugin:pii` scope, so this example is safe to run with a

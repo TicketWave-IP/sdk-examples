@@ -3,7 +3,7 @@
 // Endpoint : GET /api/v1/events
 // Scope    : plugin:read
 // Spec     : operationId `listEvents`
-//            https://github.com/TicketWaveHQ/openapi-spec/blob/main/openapi.yaml
+//            https://github.com/TicketWave-IP/openapi-spec/blob/main/openapi.yaml
 //
 // Reads a page of the authenticated tenant's events. Pagination is
 // offset-based (page / pageSize). Every row returned belongs to your own

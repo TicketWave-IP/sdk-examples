@@ -3,7 +3,7 @@
 // Endpoint : GET /api/v1/events/{slug}
 // Scope    : plugin:read
 // Spec     : operationId `getEventBySlug`
-//            https://github.com/TicketWaveHQ/openapi-spec/blob/main/openapi.yaml
+//            https://github.com/TicketWave-IP/openapi-spec/blob/main/openapi.yaml
 //
 // Returns the same event projection as the list route plus a `tiers` array
 // of the visible ticket tiers (name, price, currency, quantity). A missing or
